@@ -1,0 +1,11 @@
+# Configuración inicial (12-nov-2026). Se completa en la fase 3 (montaje del sitio).
+baseURL = "https://esaiz.es/"
+languageCode = "es-ES"
+title = "esaiz.es"
+# Las entradas con fecha futura no se publican hasta su día (recompilación diaria en Actions).
+buildFuture = false
+enableGitInfo = false
+
+[params]
+  autor = "Esteban Saiz"
+  marca = "@_@"
