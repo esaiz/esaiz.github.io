@@ -12,7 +12,7 @@ Web personal del autor: bitácora técnica de texto plano hecha con Hugo, que re
 - `content/bitacora/AAAA-MM-DD-slug.md`, una entrada por fichero, publicadas con la fecha que les corresponde.
 - Hugo Extended (`winget install Hugo.Hugo.Extended --source winget`); probar con `hugo server` (o `--config hugo.toml,borradores.toml` para ver también los borradores).
 - **Guía paso a paso** (ver en local otro día, revisar y publicar borradores, lanzamiento, entradas futuras): `../_trabajo/esaiz/como-trabajar.md`. Los borradores pasan a `content/` solo con `../_trabajo/esaiz/pasar_a_content.py`, que rechaza los que conservan comentarios HTML (notas `AUTOR`).
-- Al terminar la web: publicación con GitHub Actions y cambiar el origen de Pages a «GitHub Actions». No tocar `master` ni el DNS hasta entonces.
+- **En producción desde el 14-nov-2026: cada *push* a `hugo` publica en esaiz.es.** No subir nada que no esté revisado. Portada provisional mientras `enObras = true`. No tocar `master` (vuelta atrás) ni el DNS.
 
 ## Reglas comunes
 

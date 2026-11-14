@@ -27,6 +27,6 @@ Sale con título, fecha (la del nombre, a las 20:00), `slug` y `draft: true`. Et
 
 ## Publicar
 
-`.github/workflows/hugo.yml` se lanza a mano hasta el lanzamiento. Ese día: Settings › Pages › Source «GitHub Actions» y descomentar `push` y `schedule` en el *workflow*; desde entonces cada *push* a `hugo` publica. La web de 2017 sigue en la rama `master`, con la etiqueta `web-2017` (vuelta atrás: Pages desde `master`).
+`.github/workflows/hugo.yml` publica con cada *push* a la rama `hugo` y cada mañana (para las entradas con fecha futura); Pages tiene como origen «GitHub Actions». Mientras `enObras = true` (`hugo.toml`), la portada muestra «Recuperando datos…» en lugar de la lista. La web de 2017 sigue en la rama `master`, con la etiqueta `web-2017` (vuelta atrás: Pages desde `master`).
 
 Estado y plan del proyecto: `../SEGUIMIENTO-ESAIZ.md` y `../esaiz-propuesta.md` (fuera del repositorio).
