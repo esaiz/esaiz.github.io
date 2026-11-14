@@ -1,0 +1,7 @@
+<footer>
+{{ if .IsPage }}<p>← <a href="{{ "/" | relURL }}">volver a la bitácora</a></p>{{ end }}
+<p>{{ site.Params.autor }} · también escribo en <a href="{{ site.Params.mareos }}">Mareos de un geek</a></p>
+<p>{{- with site.Params.codeberg }}<a href="{{ . }}" rel="me">Codeberg</a>{{ end }}
+{{- with site.Params.github }} · <a href="{{ . }}" rel="me">GitHub</a>{{ end }}
+{{- with site.Params.linkedin }} · <a href="{{ . }}" rel="me">LinkedIn</a>{{ end }}</p>
+</footer>

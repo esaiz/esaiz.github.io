@@ -1,0 +1,8 @@
+{{- /* Lista de entradas agrupada por año: «nov 14  Título» (mes abreviado y día). Recibe una colección de páginas. */ -}}
+{{- $meses := slice "ene" "feb" "mar" "abr" "may" "jun" "jul" "ago" "sep" "oct" "nov" "dic" -}}
+{{ range .GroupByDate "2006" }}
+<h2 class="anio">{{ .Key }}</h2>
+<ul class="lista">
+{{ range .Pages }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ index $meses (sub .Date.Month 1) }} {{ .Date.Format "02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ end }}</ul>
+{{ end }}

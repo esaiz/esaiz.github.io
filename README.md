@@ -1,11 +1,32 @@
 # esaiz.es
 
-Bitácora técnica de Esteban Saiz, generada con [Hugo](https://gohugo.io/) y publicada en GitHub Pages con GitHub Actions.
+Bitácora técnica de Esteban Saiz, generada con [Hugo](https://gohugo.io/) (Extended, 0.170) y publicada en GitHub Pages con GitHub Actions.
 
-Estado y plan: `../SEGUIMIENTO-ESAIZ.md` y `../esaiz-propuesta.md` (fuera del repositorio, en Blog-TAI).
+- `content/bitacora/AAAA-MM-DD-slug.md`: una entrada por fichero, con su fecha (`buildFuture = false`: lo que tiene fecha futura no sale hasta su día). URL: `/AAAA/MM/slug/`.
+- `content/acerca.md` y las páginas de `content/tags/`: además, redirigen las direcciones de la web de 2017 (`nordicjs.html`, `autor.html`, `cv.html`, `/javascript/`…, las versiones `/amp/`).
+- `layouts/`: el tema propio, de texto plano (monoespaciada del sistema, sin JS, Gruvbox claro u oscuro según el sistema).
+- `assets/estilo.css`, `static/` (favicon, `CNAME` y la foto de la entrada de Nordic.js en su ruta de 2017).
+- Feeds en las direcciones de siempre: `/feed.xml` (RSS) y `/feed.json` (JSON Feed).
 
-- `content/bitacora/`: una entrada por fichero Markdown, `AAAA-MM-DD-slug.md`.
-- `layouts/`: el tema propio (pendiente; parte de la maqueta de `../_trabajo/esaiz/maqueta/`).
-- `static/`: favicon y ficheros que se copian tal cual.
+## En local
 
-Pendiente de instalar Hugo en local para probar con `hugo server`.
+```sh
+git pull
+hugo server                                     # lo publicado, en http://localhost:1313/ (Ctrl+C para parar)
+hugo server -D                                  # más las entradas con draft: true
+hugo server --config hugo.toml,borradores.toml  # más los borradores, que viven en otro repositorio (privado)
+```
+
+## Escribir una entrada
+
+```sh
+hugo new content bitacora/2027-01-12-titulo-de-la-entrada.md
+```
+
+Sale con título, fecha (la del nombre, a las 20:00), `slug` y `draft: true`. Etiquetas en minúscula; imágenes en `static/media/AAAA/` (`![descripción](/media/AAAA/foto.jpg)`). Para publicarla: quitar `draft: true`, *commit* y *push* a la rama `hugo`. Una fecha futura sale ese día, con la compilación diaria del *workflow*.
+
+## Publicar
+
+`.github/workflows/hugo.yml` se lanza a mano hasta el lanzamiento. Ese día: Settings › Pages › Source «GitHub Actions» y descomentar `push` y `schedule` en el *workflow*; desde entonces cada *push* a `hugo` publica. La web de 2017 sigue en la rama `master`, con la etiqueta `web-2017` (vuelta atrás: Pages desde `master`).
+
+Estado y plan del proyecto: `../SEGUIMIENTO-ESAIZ.md` y `../esaiz-propuesta.md` (fuera del repositorio).

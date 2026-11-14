@@ -1,0 +1,24 @@
+{{- /* RSS 2.0 en /feed.xml, la misma dirección que la web de 2017. En español y solo con las entradas de la bitácora. */ -}}
+{{- $entradas := where site.RegularPages "Section" "bitacora" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }} · bitácora de {{ site.Params.autor }}</title>
+    <link>{{ site.Home.Permalink }}</link>
+    <description>{{ site.Params.descripcion }}</description>
+    <language>{{ site.Language.Locale | default "es-ES" }}</language>
+    {{- with $entradas.ByDate.Reverse }}{{ with index . 0 }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}{{ end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType.Type | safeHTML }}{{ end }}
+    {{- range first 20 $entradas.ByDate.Reverse }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

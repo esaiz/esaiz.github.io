@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{- /* Sección (la bitácora) y página de una etiqueta: la misma lista por años. */ -}}
+<h1>{{ if eq .Kind "term" }}# {{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+{{ .Content }}
+{{ partial "lista-por-anios.html" .Pages.ByDate.Reverse }}
+{{ end }}

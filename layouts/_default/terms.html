@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>Etiquetas</h1>
+<ul class="lista etiquetas">
+{{ range .Data.Terms.Alphabetical }}<li><span>{{ .Count }}</span><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+{{ end }}</ul>
+{{ end }}

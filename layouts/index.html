@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{- if site.Params.enObras }}
+<div class="obras" role="status"><p>Recuperando datos<span class="puntos" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></p></div>
+{{- else }}
+{{- /* La portada es la bitácora. Con borradores.toml entran también los de la sección «borrador» (solo en local). */ -}}
+{{ $entradas := where site.RegularPages "Section" "in" (slice "bitacora" "borrador") }}
+{{ partial "lista-por-anios.html" $entradas.ByDate.Reverse }}
+{{- end }}
+{{ end }}

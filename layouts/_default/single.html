@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article>
+<h1>{{ .Title }}</h1>
+{{ if .IsPage }}{{ if or (eq .Section "bitacora") (eq .Section "borrador") }}
+<p class="fecha"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Day }} de {{ index (slice "enero" "febrero" "marzo" "abril" "mayo" "junio" "julio" "agosto" "septiembre" "octubre" "noviembre" "diciembre") (sub .Date.Month 1) }} de {{ .Date.Year }}</time>
+{{- with .GetTerms "tags" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}</p>
+{{ end }}{{ end }}
+{{ .Content }}
+</article>
+{{ end }}

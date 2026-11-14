@@ -1,0 +1,24 @@
+{{- /* JSON Feed 1.1 en /feed.json, la misma dirección que la web de 2017. Solo entradas de la bitácora. */ -}}
+{{- $entradas := where site.RegularPages "Section" "bitacora" -}}
+{{- $items := slice -}}
+{{- range first 20 $entradas.ByDate.Reverse -}}
+{{- $items = $items | append (dict
+    "id" .Permalink
+    "url" .Permalink
+    "title" .Title
+    "summary" (.Description | default (.Summary | plainify))
+    "content_html" .Content
+    "date_published" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "tags" (.Params.tags | default slice)
+  ) -}}
+{{- end -}}
+{{- dict
+    "version" "https://jsonfeed.org/version/1.1"
+    "title" site.Title
+    "home_page_url" site.Home.Permalink
+    "feed_url" (printf "%sfeed.json" site.BaseURL)
+    "description" site.Params.descripcion
+    "language" "es-ES"
+    "authors" (slice (dict "name" site.Params.autor "url" site.BaseURL))
+    "items" $items
+  | jsonify (dict "indent" "  ") -}}

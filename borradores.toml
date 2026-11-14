@@ -1,0 +1,24 @@
+# Solo para revisar en local los borradores, que viven en el repositorio PRIVADO blog-tai
+# (Blog-TAI/_trabajo/esaiz/borradores/) y no en este, que es público.
+#   hugo server --config hugo.toml,borradores.toml
+# Monta esa carpeta como una sección más («borrador»), con su URL propia, junto al contenido publicado.
+baseURL = "http://localhost:1313/"
+
+[params]
+  enObras = false
+
+[permalinks]
+  borrador = "/borrador/:contentbasename/"
+
+[[module.mounts]]
+  source = "content"
+  target = "content"
+[[module.mounts]]
+  source = "../_trabajo/esaiz/borradores"
+  target = "content/borrador"
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "layouts"
+  target = "layouts"

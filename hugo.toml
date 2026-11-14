@@ -1,11 +1,70 @@
-# Configuración inicial (12-nov-2026). Se completa en la fase 3 (montaje del sitio).
+# esaiz.es · configuración de Hugo (montaje del sitio, 14-nov-2026).
+# Producción: `hugo` (o el workflow de GitHub Actions). Revisión local con los borradores del repositorio privado:
+#   hugo server --config hugo.toml,borradores.toml
 baseURL = "https://esaiz.es/"
-languageCode = "es-ES"
+locale = "es-ES"
+defaultContentLanguage = "es"
+# Fechas sin zona horaria (las de `hugo new`): hora de Madrid
+timeZone = "Europe/Madrid"
 title = "esaiz.es"
-# Las entradas con fecha futura no se publican hasta su día (recompilación diaria en Actions).
+# Las entradas con fecha futura no se publican hasta su día (el workflow recompila a diario).
 buildFuture = false
+buildDrafts = false
+# Sin fecha de Git: el sitemap y el feed muestran la fecha de la entrada, no la del commit.
 enableGitInfo = false
+enableRobotsTXT = true
+summaryLength = 40
+# Las etiquetas, siempre en minúscula (como en Mareos de un geek): Hugo no les pone mayúscula inicial
+titleCaseStyle = "none"
+# Direcciones sin tildes: /etiquetas/gestion/, no /etiquetas/gesti%C3%B3n/
+removePathAccents = true
 
 [params]
   autor = "Esteban Saiz"
   marca = "@_@"
+  descripcion = "Bitácora técnica de Esteban Saiz: frontend, rendimiento web y liderazgo de equipos, desde 2017."
+  mareos = "https://mareosdeungeek.es/"
+  # Pie (decisión del 14-nov): código y LinkedIn; sin Mastodon.
+  codeberg = "https://codeberg.org/esaiz"
+  github = "https://github.com/esaiz"
+  linkedin = "https://es.linkedin.com/in/estebansaiz/"
+  cv = "https://estebansaiz.com/"
+  # Portada provisional «Recuperando datos…» mientras se revisan las entradas (14-nov). Con false, la lista de
+  # entradas. borradores.toml la apaga para revisar en local.
+  enObras = true
+
+[permalinks]
+  bitacora = "/:year/:month/:slug/"
+  tags = "/etiquetas/:slug/"
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = false       # sin HTML en bruto: las notas <!-- AUTOR --> de los borradores no salen
+[markup.highlight]
+  noClasses = false    # el código va sin colores (decisión de diseño): solo se usa la clase, sin hoja de estilos
+
+# Feeds en las mismas direcciones que la web de 2017 (feed.xml y feed.json), para no romper suscripciones.
+[outputFormats.RSS]
+  baseName = "feed"
+[mediaTypes."application/feed+json"]
+  suffixes = ["json"]
+[outputFormats.JSONFeed]
+  mediaType = "application/feed+json"
+  baseName = "feed"
+  isPlainText = true
+  rel = "alternate"
+
+[outputs]
+  home = ["HTML", "RSS", "JSONFeed"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[services.rss]
+  limit = 20
+
+[sitemap]
+  changeFreq = ""
+  priority = -1

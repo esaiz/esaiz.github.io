@@ -1,0 +1,62 @@
+# Construye esaiz.es con Hugo y lo publica en GitHub Pages (montaje del sitio, 14-nov-2026).
+#
+# En producción desde el 14-nov-2026 (Pages con origen «GitHub Actions»): publica con cada push a la rama hugo y
+# recompila cada mañana, para que salgan las entradas con fecha futura cuando llega su día (buildFuture = false).
+# Vuelta a la web de 2017: Settings › Pages › «Deploy from a branch», rama master.
+name: Publicar esaiz.es
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [hugo]
+  schedule:
+    - cron: "15 5 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.170.0
+      TZ: Europe/Madrid
+    steps:
+      - name: Instalar Hugo Extended
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
+          sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Construir
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4
