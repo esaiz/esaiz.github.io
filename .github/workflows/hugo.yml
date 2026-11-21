@@ -1,14 +1,14 @@
 # Construye esaiz.es con Hugo y lo publica en GitHub Pages (montaje del sitio, 14-nov-2026).
 #
-# En producción desde el 14-nov-2026 (Pages con origen «GitHub Actions»): publica con cada push a la rama hugo y
+# En producción desde el 14-nov-2026 (Pages con origen «GitHub Actions»): publica con cada push a la rama master y
 # recompila cada mañana, para que salgan las entradas con fecha futura cuando llega su día (buildFuture = false).
-# Vuelta a la web de 2017: Settings › Pages › «Deploy from a branch», rama master.
+# Vuelta a la web de 2017: Settings › Pages › «Deploy from a branch», rama publii-2017 (etiqueta web-2017).
 name: Publicar esaiz.es
 
 on:
   workflow_dispatch:
   push:
-    branches: [hugo]
+    branches: [master]
   schedule:
     - cron: "15 5 * * *"
 

@@ -23,10 +23,10 @@ hugo server --config hugo.toml,borradores.toml  # más los borradores, que viven
 hugo new content bitacora/2027-01-12-titulo-de-la-entrada.md
 ```
 
-Sale con título, fecha (la del nombre, a las 20:00), `slug` y `draft: true`. Etiquetas en minúscula; imágenes en `static/media/AAAA/` (`![descripción](/media/AAAA/foto.jpg)`). Para publicarla: quitar `draft: true`, *commit* y *push* a la rama `hugo`. Una fecha futura sale ese día, con la compilación diaria del *workflow*.
+Sale con título, fecha (la del nombre, a las 20:00), `slug` y `draft: true`. Etiquetas en minúscula; imágenes en `static/media/AAAA/` (`![descripción](/media/AAAA/foto.jpg)`). Para publicarla: quitar `draft: true`, *commit* y *push* a la rama `master`. Una fecha futura sale ese día, con la compilación diaria del *workflow*.
 
 ## Publicar
 
-`.github/workflows/hugo.yml` publica con cada *push* a la rama `hugo` y cada mañana (para las entradas con fecha futura); Pages tiene como origen «GitHub Actions». Mientras `enObras = true` (`hugo.toml`), la portada muestra «Recuperando datos…» en lugar de la lista. La web de 2017 sigue en la rama `master`, con la etiqueta `web-2017` (vuelta atrás: Pages desde `master`).
+`.github/workflows/hugo.yml` publica con cada *push* a la rama `master` y cada mañana (para las entradas con fecha futura); Pages tiene como origen «GitHub Actions». Mientras `enObras = true` (`hugo.toml`), la portada muestra «Recuperando datos…» en lugar de la lista. La web de 2017 sigue en la rama `publii-2017`, con la etiqueta `web-2017` (vuelta atrás: Pages desde `publii-2017`).
 
 Estado y plan del proyecto: `../SEGUIMIENTO-ESAIZ.md` y `../esaiz-propuesta.md` (fuera del repositorio).
