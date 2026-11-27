@@ -28,5 +28,5 @@ Web personal del autor: bitácora técnica de texto plano hecha con Hugo, que re
 - Español de España en la documentación y los comentarios.
 - **Seguimiento:** el estado, el registro de sesiones y las decisiones de este proyecto están en **`SEGUIMIENTO-ESAIZ.md`, en el repositorio `blog-tai`** (ruta exacta según el equipo: ver «Dónde está el material»). Se lee lo primero al retomar y se pone al día al cerrar.
 - **Cierre de sesión** («cerramos»): seguimiento al día, *commit* y *push* aquí y en `blog-tai` si ha cambiado. Los *commits* van con el correo **personal** del autor.
-- Nada de esto se anota en notas diarias ni en vaults personales.
+- Nada de esto se anota en el vault de Obsidian de la máquina de trabajo (Codere) ni en sus notas diarias. El vault personal de Obsidian (Dropbox, equipo personal) sí puede organizar y enlazar este proyecto; la fuente de verdad sigue siendo `SEGUIMIENTO-ESAIZ.md`.
 - Ficheros en UTF-8 sin BOM y LF.
