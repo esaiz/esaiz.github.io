@@ -29,4 +29,4 @@ Sale con título, fecha (la del nombre, a las 20:00), `slug` y `draft: true`. Et
 
 `.github/workflows/hugo.yml` publica con cada *push* a la rama `master` y cada mañana (para las entradas con fecha futura); Pages tiene como origen «GitHub Actions». Mientras `enObras = true` (`hugo.toml`), la portada muestra «Recuperando datos…» en lugar de la lista. La web de 2017 sigue en la rama `publii-2017`, con la etiqueta `web-2017` (vuelta atrás: Pages desde `publii-2017`).
 
-Estado y plan del proyecto: `../SEGUIMIENTO-ESAIZ.md` y `../esaiz-propuesta.md` (fuera del repositorio).
+Estado y plan del proyecto: `SEGUIMIENTO-ESAIZ.md` y `esaiz-propuesta.md`, en el repositorio privado `blog-tai` (`../../mareos/blog-tai/`).

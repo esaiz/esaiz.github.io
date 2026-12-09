@@ -2,14 +2,7 @@
 
 Instrucciones para cualquier agente (OpenCode lee este fichero; Claude Code lo importa desde `CLAUDE.md`).
 
-> **Dónde está el material (15-nov-2026).** Este repo se usa en dos equipos con layouts distintos:
->
-> | Equipo | Este repo | Seguimiento | Material de trabajo y `AGENTS.md` del paraguas |
-> |---|---|---|---|
-> | Trabajo | `Blog-TAI/esaiz.es/` (anidado) | `../SEGUIMIENTO-ESAIZ.md` | `../_trabajo/esaiz/…`, `../AGENTS.md` |
-> | Personal | `Proyectos/esaiz/esaiz.github.io/`, rama `master` (hermana de `blog-tai/`) | `../blog-tai/SEGUIMIENTO-ESAIZ.md` | `../blog-tai/_trabajo/esaiz/…`, `../blog-tai/AGENTS.md` |
->
-> En el **equipo personal**, cualquier ruta `../X` de la documentación se traduce como `../blog-tai/X` (y `../_trabajo/esaiz/…` como `../blog-tai/_trabajo/esaiz/…`). **Un *push* a `master` publica en esaiz.es**: nunca sin petición expresa del autor.
+> **Dónde está el material (9-dic-2026).** En todos los equipos, este repo está en `~/dev/esaiz/esaiz.github.io/` (rama `master`; montaje de dev-config: `montar esaiz ~/dev`). El seguimiento, la propuesta, la guía y los borradores **son privados** y están en el repositorio `blog-tai`, en otro espacio: `~/dev/mareos/blog-tai/` (desde aquí, `../../mareos/blog-tai/`). Las rutas `_trabajo/esaiz/…`, `esaiz-propuesta.md` y `SEGUIMIENTO-ESAIZ.md` de este fichero son de `blog-tai`. **Un *push* a `master` publica en esaiz.es**: nunca sin petición expresa del autor.
 
 ## Qué es
 
@@ -17,7 +10,7 @@ Web personal del autor: bitácora técnica de texto plano hecha con Hugo, que re
 
 ## Cómo se trabaja
 
-- Plan y decisiones: `esaiz-propuesta.md` (en `blog-tai`); maqueta en `_trabajo/esaiz/maqueta/` y cuestionario de vivencias (lo contesta el autor) en `_trabajo/esaiz/vivencias.md`, ambos en `blog-tai` (ruta exacta según el equipo: ver «Dónde está el material»). El contenido sale de las vivencias del autor, no de los calendarios de Perplexity (guion, no fuente).
+- Plan y decisiones: `esaiz-propuesta.md` (en `blog-tai`); maqueta en `_trabajo/esaiz/maqueta/` y cuestionario de vivencias (lo contesta el autor) en `_trabajo/esaiz/vivencias.md`, ambos en `blog-tai` (ver «Dónde está el material»). El contenido sale de las vivencias del autor, no de los calendarios de Perplexity (guion, no fuente).
 - `content/bitacora/AAAA-MM-DD-slug.md`, una entrada por fichero, publicadas con la fecha que les corresponde.
 - Hugo Extended (`winget install Hugo.Hugo.Extended --source winget`); probar con `hugo server` (o `--config hugo.toml,borradores.toml` para ver también los borradores).
 - **Guía paso a paso** (ver en local otro día, revisar y publicar borradores, lanzamiento, entradas futuras): `_trabajo/esaiz/como-trabajar.md` (en `blog-tai`). Los borradores pasan a `content/` solo con `_trabajo/esaiz/pasar_a_content.py` (en `blog-tai`), que rechaza los que conservan comentarios HTML (notas `AUTOR`).
@@ -26,7 +19,7 @@ Web personal del autor: bitácora técnica de texto plano hecha con Hugo, que re
 ## Reglas comunes
 
 - Español de España en la documentación y los comentarios.
-- **Seguimiento:** el estado, el registro de sesiones y las decisiones de este proyecto están en **`SEGUIMIENTO-ESAIZ.md`, en el repositorio `blog-tai`** (ruta exacta según el equipo: ver «Dónde está el material»). Se lee lo primero al retomar y se pone al día al cerrar.
+- **Seguimiento:** el estado, el registro de sesiones y las decisiones de este proyecto están en **`SEGUIMIENTO-ESAIZ.md`, en el repositorio privado `blog-tai`** (`../../mareos/blog-tai/SEGUIMIENTO-ESAIZ.md`; no se mueve aquí porque este repositorio es público). Se lee lo primero al retomar y se pone al día al cerrar.
 - **Cierre de sesión** («cerramos»): seguimiento al día, *commit* y *push* aquí y en `blog-tai` si ha cambiado. Los *commits* van con el correo **personal** del autor.
 - Nada de esto se anota en el vault de Obsidian de la máquina de trabajo (Codere) ni en sus notas diarias. El vault personal de Obsidian (Dropbox, equipo personal) sí puede organizar y enlazar este proyecto; la fuente de verdad sigue siendo `SEGUIMIENTO-ESAIZ.md`.
 - Ficheros en UTF-8 sin BOM y LF.
