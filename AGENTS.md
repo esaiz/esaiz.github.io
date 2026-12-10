@@ -20,6 +20,12 @@ Web personal del autor: bitácora técnica de texto plano hecha con Hugo, que re
 
 - Español de España en la documentación y los comentarios.
 - **Seguimiento:** el estado, el registro de sesiones y las decisiones de este proyecto están en **`SEGUIMIENTO-ESAIZ.md`, en el repositorio privado `blog-tai`** (`../../mareos/blog-tai/SEGUIMIENTO-ESAIZ.md`; no se mueve aquí porque este repositorio es público). Se lee lo primero al retomar y se pone al día al cerrar.
+- **Documentación siempre al día** (regla del autor, 10-dic-2026). Si un cambio toca cómo se monta o se usa el proyecto, o en qué estado está, se actualizan en la misma sesión estos tres:
+  - `../../mareos/blog-tai/SEGUIMIENTO-ESAIZ.md`;
+  - `../../mareos/blog-tai/ESTADO-PROYECTOS.md`;
+  - `README.md`, que tiene que bastar para arrancar en un equipo nuevo. Es público: nada privado en él.
+
+  No se cierra una sesión con alguno de los tres desfasado.
 - **Cierre de sesión** («cerramos»): seguimiento al día, *commit* y *push* aquí y en `blog-tai` si ha cambiado. Los *commits* van con el correo **personal** del autor.
 - Nada de esto se anota en el vault de Obsidian de la máquina de trabajo (Codere) ni en sus notas diarias. El vault personal de Obsidian (Dropbox, equipo personal) sí puede organizar y enlazar este proyecto; la fuente de verdad sigue siendo `SEGUIMIENTO-ESAIZ.md`.
 - Ficheros en UTF-8 sin BOM y LF.
