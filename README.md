@@ -6,6 +6,7 @@ Bitácora técnica de Esteban Saiz, generada con [Hugo](https://gohugo.io/) (Ext
 - `content/acerca.md` y las páginas de `content/tags/`: además, redirigen las direcciones de la web de 2017 (`nordicjs.html`, `autor.html`, `cv.html`, `/javascript/`…, las versiones `/amp/`).
 - `layouts/`: el tema propio, de texto plano (monoespaciada del sistema, sin JS, Gruvbox claro u oscuro según el sistema).
 - `assets/estilo.css`, `static/` (favicon, `CNAME` y la foto de la entrada de Nordic.js en su ruta de 2017).
+- `static/mareos/wrapped/AAAA/`: el Wrapped del año del blog Mareos de un geek (`index.html` y `tarjeta.png` para redes). No se edita aquí: lo genera `herramientas/wrapped.py` del repositorio `mareos` y se sube con un *push*. Desde el 12-dic-2026 hay una vista previa de 2026 en borrador (con `noindex`); la definitiva, el 31-dic.
 - Feeds en las direcciones de siempre: `/feed.xml` (RSS) y `/feed.json` (JSON Feed).
 
 ## En local
