@@ -22,7 +22,7 @@ removePathAccents = true
 [params]
   autor = "Esteban Saiz"
   marca = "@_@"
-  descripcion = "Bitácora técnica de Esteban Saiz: frontend, rendimiento web y liderazgo de equipos, desde 2017."
+  descripcion = "Bitácora técnica de Esteban Saiz: frontend, rendimiento web y liderazgo de equipos, desde 2011."
   mareos = "https://mareosdeungeek.es/"
   # Pie (decisión del 14-nov): código y LinkedIn; sin Mastodon.
   codeberg = "https://codeberg.org/esaiz"
