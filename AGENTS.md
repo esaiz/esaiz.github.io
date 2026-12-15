@@ -29,3 +29,13 @@ Web personal del autor: bitácora técnica de texto plano hecha con Hugo, que re
 - **Cierre de sesión** («cerramos»): seguimiento al día, *commit* y *push* aquí y en `blog-tai` si ha cambiado. Los *commits* van con el correo **personal** del autor.
 - Nada de esto se anota en el vault de Obsidian de la máquina de trabajo (Codere) ni en sus notas diarias. El vault personal de Obsidian (Dropbox, equipo personal) sí puede organizar y enlazar este proyecto; la fuente de verdad sigue siendo `SEGUIMIENTO-ESAIZ.md`.
 - Ficheros en UTF-8 sin BOM y LF.
+
+## Skills
+
+Las de dominio las enlaza `montar` desde `dev-config` (línea `skills esaiz/esaiz.github.io …` de `espacios/esaiz.txt`) en `.claude/skills/`, y no se suben a este repo: están en `.git/info/exclude`. Las transversales son globales (`agentes/comun/skills-globales.txt`). Para cambiarlas: se edita esa línea en `dev-config` y se relanza `montar esaiz ~/dev`.
+
+- `seo`: SEO técnico.
+- `web-quality-audit`: auditoría de calidad web.
+- `accessibility`: auditoría de accesibilidad web.
+- `core-web-vitals`: métricas de rendimiento web.
+- `github-actions-hardening`: seguridad de los workflows de GitHub Actions.
