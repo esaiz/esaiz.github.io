@@ -27,6 +27,7 @@ Web personal del autor: bitácora técnica de texto plano hecha con Hugo, que re
 
   No se cierra una sesión con alguno de los tres desfasado.
 - **Cierre de sesión** («cerramos»): seguimiento al día, *commit* y *push* aquí y en `blog-tai` si ha cambiado. Los *commits* van con el correo **personal** del autor.
+  - Al cerrar, pon al día la cabecera del seguimiento (`proxima_accion`, `actualizado`, `espera` y `hitos`) y sus tareas.
 - Nada de esto se anota en el vault de Obsidian de la máquina de trabajo (Codere) ni en sus notas diarias. El vault personal de Obsidian (Dropbox, equipo personal) sí puede organizar y enlazar este proyecto; la fuente de verdad sigue siendo `SEGUIMIENTO-ESAIZ.md`.
 - Ficheros en UTF-8 sin BOM y LF.
 
