@@ -6,6 +6,6 @@
     "comprobar": "html-validate --config .htmlvalidate.json \"../../public/*.html\" \"../../public/!(mareos)/**/*.html\""
   },
   "devDependencies": {
-    "html-validate": "11.29.0"
+    "html-validate": "11.30.0"
   }
 }
