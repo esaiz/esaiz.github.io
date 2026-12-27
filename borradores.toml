@@ -3,11 +3,15 @@
 #   hugo server --config hugo.toml,borradores.toml
 # Monta esa carpeta como una sección más («borrador»), con su URL propia, junto al contenido publicado.
 baseURL = "http://localhost:1313/"
+# En local se ven también los borradores con fecha futura
+buildFuture = true
 
 [params]
   enObras = false
 
-[permalinks]
+[languages.es.permalinks]
+  borrador = "/borrador/:contentbasename/"
+[languages.en.permalinks]
   borrador = "/borrador/:contentbasename/"
 
 [[module.mounts]]

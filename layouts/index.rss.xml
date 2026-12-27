@@ -1,9 +1,9 @@
-{{- /* RSS 2.0 en /feed.xml, la misma dirección que la web de 2017. En español y solo con las entradas de la bitácora. */ -}}
+{{- /* RSS 2.0 en /feed.xml, la misma dirección que la web de 2017. Uno por idioma (/feed.xml y /en/feed.xml), solo con las entradas de la bitácora. */ -}}
 {{- $entradas := where site.RegularPages "Section" "bitacora" -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ site.Title }} · bitácora de {{ site.Params.autor }}</title>
+    <title>{{ site.Title }} · {{ i18n "bitacoraDe" }} {{ site.Params.autor }}</title>
     <link>{{ site.Home.Permalink }}</link>
     <description>{{ site.Params.descripcion }}</description>
     <language>{{ site.Language.Locale | default "es-ES" }}</language>

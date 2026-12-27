@@ -2,8 +2,11 @@
 # Producción: `hugo` (o el workflow de GitHub Actions). Revisión local con los borradores del repositorio privado:
 #   hugo server --config hugo.toml,borradores.toml
 baseURL = "https://esaiz.es/"
-locale = "es-ES"
+# Dos idiomas (27-dic-2026): el español se queda en la raíz, sin cambiar ninguna dirección, y el inglés va en /en/.
+# La traducción de un fichero es otro a su lado: «entrada.md» y «entrada.en.md». Lo que no se traduce no sale en inglés.
 defaultContentLanguage = "es"
+defaultContentLanguageInSubdir = false
+disableDefaultLanguageRedirect = true
 # Fechas sin zona horaria (las de `hugo new`): hora de Madrid
 timeZone = "Europe/Madrid"
 title = "esaiz.es"
@@ -22,7 +25,6 @@ removePathAccents = true
 [params]
   autor = "Esteban Saiz"
   marca = "@_@"
-  descripcion = "Bitácora técnica de Esteban Saiz: frontend, rendimiento web y liderazgo de equipos, desde 2011."
   mareos = "https://mareosdeungeek.es/"
   # Pie (decisión del 14-nov): código y LinkedIn; sin Mastodon.
   codeberg = "https://codeberg.org/esaiz"
@@ -33,9 +35,25 @@ removePathAccents = true
   # entradas. borradores.toml la apaga para revisar en local.
   enObras = true
 
-[permalinks]
-  bitacora = "/:year/:month/:slug/"
-  tags = "/etiquetas/:slug/"
+# Los textos de las plantillas están en i18n/es.toml e i18n/en.toml.
+[languages.es]
+  locale = "es-ES"
+  label = "Español"
+  weight = 1
+  [languages.es.params]
+    descripcion = "Bitácora técnica de Esteban Saiz: frontend, rendimiento web y liderazgo de equipos, desde 2011."
+  [languages.es.permalinks]
+    bitacora = "/:year/:month/:slug/"
+    tags = "/etiquetas/:slug/"
+[languages.en]
+  locale = "en-GB"
+  label = "English"
+  weight = 2
+  [languages.en.params]
+    descripcion = "Technical log by Esteban Saiz: front-end development, web performance and leading teams, since 2011."
+  [languages.en.permalinks]
+    bitacora = "/:year/:month/:slug/"
+    tags = "/tags/:slug/"
 
 [taxonomies]
   tag = "tags"

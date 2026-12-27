@@ -1,0 +1,10 @@
+# Textos de las plantillas. Las mismas claves en es.toml y en en.toml.
+bitacoraDe = "bitácora de"
+tarjetaAlt = "esaiz.es, bitácora técnica de"
+principal = "Principal"
+rss = "rss"
+volver = "volver a la bitácora"
+tambien = "también escribo en"
+etiquetas = "Etiquetas"
+obras = "Recuperando datos"
+otroIdioma = "in English"

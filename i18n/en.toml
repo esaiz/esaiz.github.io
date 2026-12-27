@@ -1,0 +1,10 @@
+# Textos de las plantillas. Las mismas claves en es.toml y en en.toml.
+bitacoraDe = "technical log by"
+tarjetaAlt = "esaiz.es, technical log by"
+principal = "Main"
+rss = "rss"
+volver = "back to the log"
+tambien = "I also write (in Spanish) at"
+etiquetas = "Tags"
+obras = "Retrieving data"
+otroIdioma = "en español"

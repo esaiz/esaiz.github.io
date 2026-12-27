@@ -1,5 +1,6 @@
 {{- /* Lista de entradas agrupada por año: «nov 14  Título» (mes abreviado y día). Recibe una colección de páginas. */ -}}
-{{- $meses := slice "ene" "feb" "mar" "abr" "may" "jun" "jul" "ago" "sep" "oct" "nov" "dic" -}}
+{{- $meses := slice "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec" -}}
+{{- if eq site.Language.Lang "es" }}{{ $meses = slice "ene" "feb" "mar" "abr" "may" "jun" "jul" "ago" "sep" "oct" "nov" "dic" }}{{ end -}}
 {{ range .GroupByDate "2006" }}
 <h2 class="anio">{{ .Key }}</h2>
 <ul class="lista">

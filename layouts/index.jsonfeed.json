@@ -16,9 +16,9 @@
     "version" "https://jsonfeed.org/version/1.1"
     "title" site.Title
     "home_page_url" site.Home.Permalink
-    "feed_url" (printf "%sfeed.json" site.BaseURL)
+    "feed_url" (.OutputFormats.Get "jsonfeed").Permalink
     "description" site.Params.descripcion
-    "language" "es-ES"
+    "language" site.Language.Locale
     "authors" (slice (dict "name" site.Params.autor "url" site.BaseURL))
     "items" $items
   | jsonify (dict "indent" "  ") -}}
