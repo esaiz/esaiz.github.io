@@ -1,0 +1,22 @@
+# Una vez por semana, busca enlaces a páginas de otros que ya no existen. No bloquea la publicación.
+name: Enlaces externos
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/hugo
+      - run: hugo
+      - run: python3 -I herramientas/enlaces.py externos public

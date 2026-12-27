@@ -1,0 +1,23 @@
+# Instala Hugo Extended con la versión y la huella (SHA-256) fijadas. Es el único sitio donde se cambia la versión:
+# la usan todos los workflows y la lee la insignia del README. La huella sale de hugo_<versión>_checksums.txt.
+name: Instalar Hugo
+description: Instala Hugo Extended y comprueba su huella
+inputs:
+  version:
+    description: Versión de Hugo
+    default: "0.170.0"
+  sha256:
+    description: Huella de hugo_extended_<versión>_linux-amd64.deb
+    default: f9708cd2eee28504a0c5b488ddb8e8b49008bd7e99862bccfa76bbe50809d3ee
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        SHA256: ${{ inputs.sha256 }}
+      run: |
+        deb="$RUNNER_TEMP/hugo.deb"
+        curl -fsSL --retry 3 -o "$deb" "https://github.com/gohugoio/hugo/releases/download/v${VERSION}/hugo_extended_${VERSION}_linux-amd64.deb"
+        echo "${SHA256}  ${deb}" | sha256sum --check
+        sudo dpkg -i "$deb"

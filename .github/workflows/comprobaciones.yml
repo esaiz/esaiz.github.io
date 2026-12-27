@@ -1,0 +1,39 @@
+# Enlaces internos, HTML y accesibilidad de las páginas generadas. No publica nada.
+# El HTML se comprueba sin minificar, que es como se leen mejor los avisos.
+name: Comprobaciones
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comprobaciones-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/hugo
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Construir
+        run: hugo
+      - name: Enlaces internos
+        run: python3 -I herramientas/enlaces.py internos public
+      - name: HTML y accesibilidad
+        if: ${{ !cancelled() }}
+        working-directory: herramientas/html
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run comprobar

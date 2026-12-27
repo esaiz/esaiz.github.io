@@ -1,0 +1,14 @@
+# Las acciones van fijadas a un commit exacto: Dependabot propone cada mes las versiones nuevas en un pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /herramientas/html
+    schedule:
+      interval: monthly

@@ -2,6 +2,7 @@
 #
 # En producción desde el 14-nov-2026 (Pages con origen «GitHub Actions»): publica con cada push a la rama master y
 # recompila cada mañana, para que salgan las entradas con fecha futura cuando llega su día (buildFuture = false).
+# Si hay un enlace interno roto, no publica. La versión de Hugo se cambia en .github/actions/hugo/action.yml.
 # Vuelta a la web de 2017: Settings › Pages › «Deploy from a branch», rama publii-2017 (etiqueta web-2017).
 name: Publicar esaiz.es
 
@@ -12,10 +13,7 @@ on:
   schedule:
     - cron: "15 5 * * *"
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
@@ -28,35 +26,45 @@ defaults:
 jobs:
   construir:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
     env:
-      HUGO_VERSION: 0.170.0
       TZ: Europe/Madrid
     steps:
-      - name: Instalar Hugo Extended
-        run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
-          sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Descargar el repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Instalar Hugo Extended
+        uses: ./.github/actions/hugo
       - name: Configurar Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - name: Construir
         env:
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: hugo --gc --minify --baseURL "${BASE_URL}/"
+      - name: Comprobar los enlaces internos
+        run: python3 -I herramientas/enlaces.py internos public
       - name: Subir el sitio
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: ./public
 
   publicar:
     needs: construir
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - name: Publicar en GitHub Pages
         id: despliegue
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
