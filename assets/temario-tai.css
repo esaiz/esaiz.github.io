@@ -41,6 +41,17 @@ details p { margin: .5rem 0 .2rem; }
 
 .accion { display: inline-block; margin: .3rem 1ch .3rem 0; padding: .35rem .8rem; border: 1px solid var(--enlace); text-decoration: none; }
 .accion.principal, .accion.principal:visited { background: var(--enlace); color: var(--fondo); }
-.donativo { border-left: 3px solid var(--marca); padding-left: 1rem; margin: 1rem 0; }
-.donativo p:first-child { margin-top: 0; }
+/* Los tres botones del principio, en una línea si caben */
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .9rem; }
+.acciones .accion { margin: 0; padding: .35rem .6rem; }
+
+/* Donativo: el recuadro «Actualización» de Mareos de un geek, con el color de la marca */
+.donativo { margin: 1.5rem 0; padding: .7rem 1.1rem .8rem; border: 1px dashed var(--linea); border-left: 5px solid var(--marca); border-radius: 6px; background: color-mix(in srgb, var(--marca) 8%, var(--fondo)); }
+.donativo p { margin: .5rem 0; }
+.donativo .donativo-cab { margin: 0; font-size: .85rem; }
+.donativo-etq { display: inline-block; padding: .05em .5em; border-radius: 3px; background: var(--marca); color: var(--fondo); font-weight: 700; }
+.donativo-etq::before { content: "$ "; }
+.donativo .acciones { margin-bottom: 0; }
+.donativo .accion, .donativo .accion:visited { border-color: var(--marca); color: var(--marca); }
+.donativo .accion.principal, .donativo .accion.principal:visited { background: var(--marca); color: var(--fondo); }
 @media (max-width: 30rem) { .cifras { grid-template-columns: 1fr; } .cifras dt { text-align: left; margin-top: .4rem; } }
