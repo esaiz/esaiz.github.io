@@ -7,6 +7,8 @@
 {{- $descripcion := "" }}{{ with .Description }}{{ $descripcion = . }}{{ else }}{{ if .IsPage }}{{ $descripcion = .Summary | plainify | truncate 160 }}{{ else }}{{ $descripcion = site.Params.descripcion }}{{ end }}{{ end }}
 <meta name="description" content="{{ $descripcion }}">
 <meta name="author" content="{{ site.Params.autor }}">
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- /* Las dos versiones se anuncian entre sí a los buscadores; sin traducción, nada. x-default: el español. */}}
 {{- if and .IsTranslated (ne .Kind "404") }}{{ range .AllTranslations }}
@@ -34,6 +36,8 @@
 {{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
 {{ $css := resources.Get "estilo.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- with .Params.hoja }}{{ with resources.Get . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
 </head>
 <body>
 {{ partial "cabecera.html" . }}

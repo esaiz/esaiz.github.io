@@ -1,0 +1,46 @@
+/* Página del temario TAI (/temario-tai/). Se carga solo en ella, detrás de estilo.css. */
+
+/* Titular: el nombre de la serie, grande, y debajo la pila de bloques en orden de estudio */
+.titular h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 2.5rem 0 1rem; letter-spacing: -.02em; }
+.entradilla { font-size: 1.05rem; margin: 0 0 2rem; }
+
+/* La pila: una fila por bloque, en el orden en que se estudian. La barra es texto (█), proporcional a las preguntas */
+.pila { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linea); }
+.pila li { display: grid; grid-template-columns: 2ch 1fr auto; gap: 0 1ch; padding: .55rem 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
+.pila .orden { color: var(--suave); }
+.pila .bloque { font-weight: 700; }
+.pila .que { color: var(--suave); font-weight: 400; }
+.pila .pct { text-align: right; }
+.pila .barra { grid-column: 2 / 4; color: var(--enlace); letter-spacing: -.05em; white-space: nowrap; overflow: hidden; line-height: 1.2; }
+.pila .nota { grid-column: 2 / 4; color: var(--suave); font-size: .85rem; }
+.pila li.ultimo .barra { color: var(--marca); }
+.pila-pie { color: var(--suave); font-size: .85rem; margin: .5rem 0 0; }
+
+/* Cifras: lista de definición en dos columnas, sin tarjetas */
+.cifras { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1.5ch; margin: 1rem 0; }
+.cifras dt { font-weight: 700; text-align: right; }
+.cifras dd { margin: 0; color: var(--suave); }
+
+/* Las secciones de un tema: es una secuencia real (n.1–n.8 en cada tema), por eso va numerada */
+.secciones { padding-left: 0; list-style: none; counter-reset: s; }
+.secciones li { counter-increment: s; display: grid; grid-template-columns: 4ch 1fr; margin: .35rem 0; }
+.secciones li::before { content: "n." counter(s); color: var(--suave); }
+.secciones b { font-weight: 700; }
+
+/* Páginas del PDF: la sección se ensancha para que se lean */
+.paginas { width: min(60rem, calc(100vw - 2rem)); margin-left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.paginas figure { margin: 0; }
+.paginas img { display: block; border: 1px solid var(--linea); background: #fff; }
+.paginas figcaption { margin-top: .4rem; }
+
+/* Preguntas frecuentes: details nativo */
+details { border-bottom: 1px solid var(--linea); padding: .5rem 0; }
+details:first-of-type { border-top: 1px solid var(--linea); }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin: .5rem 0 .2rem; }
+
+.accion { display: inline-block; margin: .3rem 1ch .3rem 0; padding: .35rem .8rem; border: 1px solid var(--enlace); text-decoration: none; }
+.accion.principal, .accion.principal:visited { background: var(--enlace); color: var(--fondo); }
+.donativo { border-left: 3px solid var(--marca); padding-left: 1rem; margin: 1rem 0; }
+.donativo p:first-child { margin-top: 0; }
+@media (max-width: 30rem) { .cifras { grid-template-columns: 1fr; } .cifras dt { text-align: left; margin-top: .4rem; } }
